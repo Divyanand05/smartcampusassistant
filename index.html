@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Campus AI | Assistant</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body id="main-body">
+    <!-- Login Screen -->
+    <div id="login-overlay" class="login-wrapper">
+        <!-- Interactive Background Light -->
+        <div id="cursor-glow"></div>
+        
+        <div class="login-card glass">
+            <div class="logo-orb-large">SC</div>
+            <h2>Campus AI Platform</h2>
+            <p>Enter your details to begin</p>
+
+            <div class="input-group">
+                <label>Full Name</label>
+                <input type="text" id="login-firstname" placeholder="Enter your name">
+            </div>
+
+            <div class="input-group" style="margin-top:10px;">
+                <label>Student ID</label>
+                <input type="text" id="login-id" placeholder="STU_001">
+            </div>
+
+            <div class="input-group" style="margin-top:10px;">
+                <label>Email Address</label>
+                <input type="email" id="login-email" placeholder="you@gmail.com">
+            </div>
+
+            <div class="input-group" style="margin-top:10px;">
+                <label>Access Password</label>
+                <input type="password" id="login-pass" placeholder="admin">
+            </div>
+
+            <button id="login-btn" class="action-btn">Initialize Experience</button>
+            <p id="login-error" class="error-msg"></p>
+        </div>
+    </div>
+
+    <!-- The Chatbot App Interface -->
+    <div class="app-shell" id="main-app" style="display:none;">
+        <aside class="app-sidebar">
+            <div class="nav-brand"><div class="icon-orb">SC</div><span>Campus Assistant</span></div>
+            <div class="sidebar-section">
+                <h4>Status</h4>
+                <div class="stat-pill glass">Database: <span>Online</span></div>
+                <div class="stat-pill glass">AI: <span>Grounded</span></div>
+            </div>
+            <div class="user-block">
+                <div class="u-avatar" id="u-avatar-icon">?</div>
+                <div class="u-text">
+                    <p id="student-name">Student</p>
+                    <p id="student-email-display" class="dim">email@address.com</p>
+                </div>
+            </div>
+        </aside>
+
+        <main class="chat-canvas">
+            <div class="chat-container" id="chat-display"></div>
+            <footer class="input-hub">
+                <div class="input-wrapper glass">
+                    <button id="mic-btn" class="tool-btn">🎤</button>
+                    <input type="text" id="user-input" placeholder="Ask your assistant anything...">
+                    <button id="send-btn" class="send-pill">➔</button>
+                </div>
+            </footer>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

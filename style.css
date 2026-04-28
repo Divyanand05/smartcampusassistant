@@ -1,0 +1,77 @@
+:root {
+    --primary: #6366f1;
+    --primary-light: #818cf8;
+    --bg-main: #0b0e14;
+    --side-bg: #11141b;
+    --bubble-bot: #1e222d;
+    --bubble-user: #6366f1;
+    --text-white: #ffffff;
+    --text-dim: #9ca3af;
+    --glass: rgba(255, 255, 255, 0.03);
+    --border: rgba(255, 255, 255, 0.08);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; }
+
+body { background: var(--bg-main); color: var(--text-white); height: 100vh; overflow: hidden; }
+
+/* --- Interactive Login Background --- */
+#cursor-glow {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(99, 102, 241, 0.15) 0%, transparent 40%);
+    pointer-events: none; z-index: 1;
+}
+
+.login-wrapper {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center; z-index: 10;
+}
+
+.login-card {
+    width: 420px; padding: 45px; border-radius: 30px; text-align: center;
+    border: 1px solid var(--border); box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    background: rgba(17, 20, 27, 0.8); backdrop-filter: blur(20px);
+}
+
+.logo-orb-large {
+    width: 60px; height: 60px; background: var(--primary); border-radius: 18px;
+    margin: 0 auto 20px; display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 1.4rem; box-shadow: 0 0 30px rgba(99, 102, 241, 0.4);
+}
+
+.input-group input { 
+    width: 100%; background: rgba(255,255,255,0.03); border: 1px solid var(--border); 
+    padding: 12px 16px; border-radius: 12px; color: white; outline: none; transition: 0.3s;
+}
+.input-group input:focus { border-color: var(--primary); background: rgba(99, 102, 241, 0.08); }
+
+.action-btn { 
+    width: 100%; background: var(--primary); padding: 14px; border-radius: 12px; border: none;
+    color: white; font-weight: 600; cursor: pointer; transition: 0.3s; margin-top: 20px;
+}
+.action-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(99, 102, 241, 0.2); }
+
+/* --- App Interface --- */
+.app-shell { display: flex; height: 100vh; position: relative; z-index: 20; }
+.app-sidebar { width: 280px; background: var(--side-bg); border-right: 1px solid var(--border); padding: 30px 20px; display: flex; flex-direction: column; }
+.nav-brand { display: flex; align-items: center; gap: 12px; font-weight: 700; margin-bottom: 40px; }
+.icon-orb { width: 32px; height: 32px; background: var(--primary); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; }
+
+.sidebar-section h4 { font-size: 0.7rem; text-transform: uppercase; color: var(--text-dim); margin-bottom: 12px; }
+.stat-pill { padding: 10px 14px; border-radius: 12px; display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 8px; border: 1px solid var(--border); }
+
+.chat-canvas { flex: 1; display: flex; flex-direction: column; position: relative; background: var(--bg-main); }
+.chat-container { flex: 1; padding: 40px 15% 140px; overflow-y: auto; display: flex; flex-direction: column; gap: 24px; }
+
+.msg-bubble { max-width: 80%; padding: 16px 20px; border-radius: 20px; line-height: 1.6; font-size: 1rem; }
+.bot { align-items: flex-start; } .bot .msg-bubble { background: var(--bubble-bot); border-bottom-left-radius: 4px; }
+.user { align-items: flex-end; } .user .msg-bubble { background: var(--bubble-user); border-bottom-right-radius: 4px; }
+
+.input-hub { position: absolute; bottom: 0; left: 0; width: 100%; padding: 30px 15% 40px; background: linear-gradient(to top, var(--bg-main) 80%, transparent); }
+.input-wrapper { display: flex; align-items: center; gap: 12px; padding: 8px 12px; background: #1a1e26; border: 1px solid var(--border); border-radius: 100px; }
+.input-wrapper input { flex: 1; background: transparent; border: none; outline: none; color: white; padding: 10px; font-size: 1rem; }
+.send-pill { background: white; color: black; border: none; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; }
+.glass { background: var(--glass); backdrop-filter: blur(10px); }
+
+.user-block { margin-top: auto; display: flex; align-items: center; gap: 12px; padding-top: 20px; border-top: 1px solid var(--border); }
+.u-avatar { width: 36px; height: 36px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; }

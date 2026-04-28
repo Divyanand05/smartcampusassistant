@@ -1,9 +1,3 @@
-"""
-Campus Service Layer
-Integrates the multi-agent orchestrator, guardrails, observability,
-and email notifications into a unified service interface.
-"""
-
 import data_store
 import mail_service
 from guardrails import validate_query, validate_student_id, sanitize_output, GuardrailViolation
@@ -52,14 +46,6 @@ class CampusService:
 
     @classmethod
     def resolve_query(cls, query: str, student_id: str) -> str:
-        """
-        Main query resolution pipeline:
-          1. Guardrail input validation
-          2. Multi-agent routing (with RAG)
-          3. Guardrail output sanitization
-          4. Observability logging
-        """
-        # --- Step 1: Guardrails (input) ---
         try:
             query = validate_query(query)
             student_id = validate_student_id(student_id)
@@ -67,16 +53,10 @@ class CampusService:
             logger.warning(f"[GUARDRAIL] Blocked: {e}")
             return f"Request blocked: {e}"
 
-        # --- Step 2: Multi-agent routing ---
         response, agent_used = orchestrator.route(query, student_id)
-
-        # --- Step 3: Guardrails (output) ---
         response = sanitize_output(response)
-
-        # --- Step 4: Observability ---
         system_logger.info(f"Query resolved | agent={agent_used} | student={student_id} | query='{query[:60]}'")
 
-        # Send email for important actions
         if agent_used in ("ScheduleAgent", "RoomBookingAgent"):
             NotificationEngine.send_alert(f"{agent_used} Response", response)
 

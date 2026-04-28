@@ -1,14 +1,7 @@
-"""
-RAG Engine - Retrieval-Augmented Generation
-Provides a simple vector-like knowledge base using TF-IDF cosine similarity
-to retrieve relevant campus knowledge before generating responses.
-"""
-
 import math
 import re
 from typing import List, Tuple
 
-# --- Campus Knowledge Base (documents to retrieve from) ---
 KNOWLEDGE_BASE = [
     {"id": "kb_001", "topic": "library", "text": "The campus library is open Monday to Saturday from 8 AM to 9 PM. It has over 50,000 books and digital resources. Located in Block A, Ground Floor."},
     {"id": "kb_002", "topic": "cafeteria", "text": "The cafeteria is open from 7 AM to 8 PM daily. It serves breakfast, lunch, and dinner. Located near the main gate in Block B."},
@@ -24,12 +17,10 @@ KNOWLEDGE_BASE = [
 
 
 def _tokenize(text: str) -> List[str]:
-    """Lowercase and split text into tokens."""
     return re.findall(r'\b\w+\b', text.lower())
 
 
 def _tf(tokens: List[str]) -> dict:
-    """Compute term frequency."""
     freq = {}
     for t in tokens:
         freq[t] = freq.get(t, 0) + 1
@@ -38,7 +29,6 @@ def _tf(tokens: List[str]) -> dict:
 
 
 def _cosine_similarity(vec_a: dict, vec_b: dict) -> float:
-    """Compute cosine similarity between two TF vectors."""
     common = set(vec_a) & set(vec_b)
     if not common:
         return 0.0
@@ -51,31 +41,20 @@ def _cosine_similarity(vec_a: dict, vec_b: dict) -> float:
 
 
 def retrieve(query: str, top_k: int = 2, threshold: float = 0.05) -> List[dict]:
-    """
-    Retrieve the most relevant knowledge base entries for a given query.
-    Returns a list of matched documents above the similarity threshold.
-    """
     query_vec = _tf(_tokenize(query))
     scored: List[Tuple[float, dict]] = []
-
     for doc in KNOWLEDGE_BASE:
         doc_vec = _tf(_tokenize(doc["text"]))
         score = _cosine_similarity(query_vec, doc_vec)
         if score >= threshold:
             scored.append((score, doc))
-
     scored.sort(key=lambda x: x[0], reverse=True)
     return [doc for _, doc in scored[:top_k]]
 
 
 def augment_response(query: str, base_answer: str) -> str:
-    """
-    Augment a base answer with retrieved knowledge context.
-    If relevant docs are found, prepend the retrieved context.
-    """
     docs = retrieve(query)
     if not docs:
         return base_answer
-
     context = " | ".join(d["text"] for d in docs)
     return f"{base_answer}\n\n[Campus Info] {context}"

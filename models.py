@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from typing import List, Optional
+
 
 @dataclass
 class ScheduleEntry:
@@ -10,6 +10,7 @@ class ScheduleEntry:
     time: str
     faculty: str
 
+
 @dataclass
 class Room:
     id: str
@@ -17,6 +18,7 @@ class Room:
     type: str
     occupied: bool
     next_free: str
+
 
 @dataclass
 class Faculty:

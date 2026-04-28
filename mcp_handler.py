@@ -1,15 +1,11 @@
-"""
-MCP Handler - Model Context Protocol Server
-Exposes campus tools over the MCP JSON-RPC protocol.
-"""
-
 import json
 from services import CampusService
+
 
 def handle_request(request: dict) -> dict:
     method = request.get("method")
     params = request.get("params", {})
-    
+
     if method == "initialize":
         return {
             "protocolVersion": "2024-11-05",
@@ -32,14 +28,14 @@ def handle_request(request: dict) -> dict:
         name = params.get("name")
         args = params.get("arguments", {})
         sid = args.get("student_id", "STU_001")
-        
+
         if name == "get_next_class": res = CampusService.get_next_class(sid)
         elif name == "book_room": res = CampusService.book_room(sid, args.get("room_id", "LAB_101"))
         elif name == "find_location": res = CampusService.find_location(args.get("place_name"))
         elif name == "get_campus_events": res = CampusService.get_events()
         elif name == "resolve_query": res = CampusService.resolve_query(args.get("query"), sid)
         else: res = "Error: Tool not found."
-        
+
         return {"content": [{"type": "text", "text": str(res)}]}
 
     return {}
